@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Learn, Teach, Connect & Earn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 5% 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="50" r="3" fill="rgba(255,255,255,0.15)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 5%;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills Categories */
+        .skills-section {
+            padding: 80px 5%;
+            background: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Community Section */
+        .community {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .community-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .community-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .community-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .community-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .community-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .community-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Jobs Section */
+        .jobs {
+            padding: 80px 5%;
+            background: #f8f9fa;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .job-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .job-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .job-tag {
+            background: #e9ecef;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 1rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav .nav-links {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li class="logo">🔄 SkillSwap</li>
+            <div class="nav-links">
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#jobs">Jobs</a></li>
+            </div>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Learn. Teach. Connect. Earn.</h1>
+        <p>Join the community where young minds swap skills, build futures, and grow together</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary">Get Started Free</button>
+            <button class="btn btn-secondary">Explore Skills</button>
+            <a href="login.html?signup=true" class="btn btn-primary">Login</a>
+             
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-icon">📝</div>
+                <h3>Sign Up</h3>
+                <p>Create your profile and list the skills you want to learn and teach</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">🔍</div>
+                <h3>Find Matches</h3>
+                <p>Discover people who have skills you need and want what you offer</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">🤝</div>
+                <h3>Connect & Swap</h3>
+                <p>Schedule sessions, learn together, and exchange knowledge</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">💼</div>
+                <h3>Grow & Earn</h3>
+                <p>Build your portfolio and discover job opportunities</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Categories -->
+    <section id="skills" class="skills-section">
+        <h2 class="section-title">Popular Skills to Swap</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>
+                <a href="coding.html">💻 Coding</a>
+                </h3>
+                <p>Web, Mobile, AI</p>
+            </div>
+            <div class="skill-card">
+                <h3>🎨 Design</h3>
+                <p>Graphics, UI/UX</p>
+            </div>
+            <div class="skill-card">
+                <h3>📱 Marketing</h3>
+                <p>Social Media, SEO</p>
+            </div>
+            <div class="skill-card">
+                <a href="music.html"><h3>🎵 Music</h3></a>
+                <p>Instruments, Production</p>
+            </div>
+            <div class="skill-card">
+                <h3>🗣️ Languages</h3>
+                <p>English, Spanish, More</p>
+            </div>
+            <div class="skill-card">
+                <h3>📸 Photography</h3>
+                <p>Portrait, Product</p>
+            </div>
+            <div class="skill-card">
+                <h3>✍️ Writing</h3>
+                <p>Content, Creative</p>
+            </div>
+            <div class="skill-card">
+                <h3>🎬 Video Editing</h3>
+                <p>YouTube, TikTok</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community">
+        <h2 class="section-title" style="color: white;">Join Our Thriving Community</h2>
+        <div class="community-features">
+            <div class="community-card">
+                <h3>💬 Discussion Forums</h3>
+                <ul>
+                    <li>Ask questions anytime</li>
+                    <li>Share your knowledge</li>
+                    <li>Get instant help</li>
+                    <li>Build connections</li>
+                </ul>
+            </div>
+            <div class="community-card">
+                <h3>👥 Study Groups</h3>
+                <ul>
+                    <li>Join topic-based groups</li>
+                    <li>Collaborate on projects</li>
+                    <li>Weekly meetups</li>
+                    <li>Peer accountability</li>
+                </ul>
+            </div>
+            <div class="community-card">
+                <h3>🌟 Mentorship</h3>
+                <ul>
+                    <li>Find experienced mentors</li>
+                    <li>Become a mentor</li>
+                    <li>One-on-one guidance</li>
+                    <li>Career advice</li>
+                </ul>
+            </div>
+            <div class="community-card">
+                <h3>🎉 Events & Workshops</h3>
+                <ul>
+                    <li>Live skill sessions</li>
+                    <li>Networking events</li>
+                    <li>Hackathons</li>
+                    <li>Webinars</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section id="jobs" class="jobs">
+        <h2 class="section-title">Job Opportunities</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Build your skills, showcase your portfolio, and get discovered by employers looking for fresh talent</p>
+        <div class="jobs-grid">
+            <div class="job-card">
+                <h3>Freelance Projects</h3>
+                <div class="job-meta">
+                    <span class="job-tag">Remote</span>
+                    <span class="job-tag">Flexible</span>
+                </div>
+                <p>Start earning while learning. Take on real projects matched to your skill level and grow your portfolio.</p>
+            </div>
+            <div class="job-card">
+                <h3>Internships</h3>
+                <div class="job-meta">
+                    <span class="job-tag">Entry Level</span>
+                    <span class="job-tag">Paid</span>
+                </div>
+                <p>Connect with companies offering internships to SkillSwap members. Get your foot in the door.</p>
+            </div>
+            <div class="job-card">
+                <h3>Collaborative Gigs</h3>
+                <div class="job-meta">
+                    <span class="job-tag">Team-based</span>
+                    <span class="job-tag">Project</span>
+                </div>
+                <p>Team up with other members to take on bigger projects and learn collaborative working.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>Ready to Start Your Journey?</h3>
+            <p>Join thousands of young learners building their future together</p>
+            <button class="btn btn-primary" style="margin-top: 2rem;">Join SkillSwap Today</button>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+                <a href="https://www.linkedin.com/in/anish-settu-870b54347" class="footer-content">📜</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7;">© 2025 SkillSwap. Built for learners, by learners.</p>
+        </div>
+    </footer>
+</body>
+</html>
